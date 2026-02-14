@@ -1,0 +1,108 @@
+.risk-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-left: 4px solid #ccc;
+}
+
+.risk-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.risk-card.risk-high {
+  border-left-color: #dc3545;
+}
+
+.risk-card.risk-medium {
+  border-left-color: #ffc107;
+}
+
+.risk-card.risk-low {
+  border-left-color: #28a745;
+}
+
+.risk-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.risk-card-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #333;
+  text-transform: capitalize;
+}
+
+.risk-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+}
+
+.risk-badge.risk-high {
+  background-color: #dc3545;
+}
+
+.risk-badge.risk-medium {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.risk-badge.risk-low {
+  background-color: #28a745;
+}
+
+.risk-score {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.score-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.risk-high .score-circle {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.risk-medium .score-circle {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.risk-low .score-circle {
+  background: linear-gradient(135deg, #a8edea 0%, #6dd5ed 100%);
+}
+
+.score-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+}
+
+.risk-advice {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.risk-advice p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #666;
+}
