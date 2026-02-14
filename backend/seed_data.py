@@ -18,32 +18,17 @@ def seed_database():
         User.query.delete()
         db.session.commit()
         
-        # Create admin user
-        print("Creating admin user...")
-        admin = User(
-            email='admin@symptracker.com',
-            password_hash=hash_password('admin123'),
-            role='admin'
-        )
-        db.session.add(admin)
-        
-        # Create demo users
-        print("Creating demo users...")
-        demo_users = [
-            {'email': 'user1@example.com', 'password': 'password123'},
-            {'email': 'user2@example.com', 'password': 'password123'},
-            {'email': 'user3@example.com', 'password': 'password123'},
-            {'email': 'ali@example.com', 'password': 'password123'},
-            {'email': 'fatima@example.com', 'password': 'password123'}
+        # Create specific users
+        print("Creating users: Admin, Hamza, Mehdi, Aman...")
+        users_to_add = [
+            User(email='admin@symptracker.com', password_hash=hash_password('admin123'), role='admin'),
+            User(email='hamza@symptracker.com', password_hash=hash_password('hamza123'), role='user'),
+            User(email='mehdi@symptracker.com', password_hash=hash_password('mehdi123'), role='user'),
+            User(email='aman@symptracker.com', password_hash=hash_password('aman123'), role='user')
         ]
         
         users = []
-        for user_data in demo_users:
-            user = User(
-                email=user_data['email'],
-                password_hash=hash_password(user_data['password']),
-                role='user'
-            )
+        for user in users_to_add:
             db.session.add(user)
             users.append(user)
         
